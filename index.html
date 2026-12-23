@@ -2,404 +2,95 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tienda de Ana</title>
-<meta name="claude:search" content="Tienda de ropa de mujer con probador 'Pruébate el look': modelos recortadas desfilan en un carrusel con profundidad sobre fondo blanco; al tocar una, queda sola con puntos sobre la prenda y al lado la lista 'En este look' con precios y una bolsa para pedir por WhatsApp. Abajo, catálogo con filtros. Estilo tienda deportiva minimalista tipo Try the look.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#F5F3EF,#121212);--floor:light-dark(#ECE9E3,#1B1B1B);--ink:light-dark(#111111,#F2F2F2);--soft:light-dark(#8A8782,#9A9893);--card:light-dark(#FFFFFF,#1E1E1E);--tile:light-dark(#EDEBE6,#222222);--line:light-dark(#E3E0DA,#2E2E2E);--btn:light-dark(#111111,#F2F2F2);--btnInk:light-dark(#FFFFFF,#111111);--sh:light-dark(rgba(0,0,0,.20),rgba(0,0,0,.6))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Inter Tight",Helvetica,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:500;margin:0;line-height:1.1}
-a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
-</style>
+<meta name="description" content="Vestidos, faldas y blusas desde $5. Míralos girar, arma tu combinación y pídelos por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tienda de Ana">
+<meta property="og:title" content="Tienda de Ana">
+<meta property="og:description" content="Vestidos, faldas y blusas desde $5. Míralos girar, arma tu combinación y pídelos por WhatsApp.">
+<meta property="og:url" content="https://tiendadeana.github.io/">
+<meta property="og:image" content="https://tiendadeana.github.io/og/tienda.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7A8BE">
+<link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="icono.png">
+<link rel="preload" href="f/abril.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/n/p/cuadros.webp">
+<link rel="stylesheet" href="tienda.css?v=2">
 </head>
 <body>
+<header id="cab">
+  <a class="logo" href="#desfile">Tienda de Ana</a>
+  <nav><a href="#combina">Combina</a><a href="#closet">Todo el clóset</a></nav>
+  <button id="bBolsa" aria-label="Abrir la bolsa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3" fill="none"/></svg><b id="nBolsa" hidden>0</b></button>
+</header>
 
-<style>
-header{position:sticky;top:0;z-index:20;background:var(--bg)}
-header .in{display:flex;align-items:center;justify-content:space-between;height:58px;padding:0 32px;gap:16px}
-.logo{font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
-.right{display:flex;align-items:center;gap:26px;font-size:13px}
-.right a{text-decoration:none}
-.bagbtn{position:relative;border:0;background:none;width:44px;height:44px;display:grid;place-items:center;margin-right:-10px}
-.bagbtn svg{width:20px;height:20px}
-.bagbtn b{position:absolute;top:6px;right:5px;min-width:16px;height:16px;border-radius:8px;background:var(--btn);color:var(--btnInk);font-size:10px;font-weight:600;display:grid;place-items:center;padding:0 4px}
-.bagbtn b:empty{display:none}
-@media(max-width:640px){header .in{padding:0 18px}.right a{display:none}}
-</style>
-<header><div class="in">
-  <a class="logo" href="#looks">Tienda de Ana</a>
-  <div class="right">
-    <a href="#looks">Inicio</a><a href="#catalogo">Catálogo</a><a href="#contacto">Contacto</a>
-    <button class="bagbtn" id="abrirBolsa" aria-label="Abrir bolsa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5.5 8h13l-1 12.5h-11L5.5 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg><b id="cuenta"></b></button>
+<main>
+<section id="desfile" aria-label="Desfile">
+  <div id="escena">
+    <div class="esc" style="--c:var(--rosa)" data-i="0"><div class="pap"><div class="den">
+      <h1><small>Tienda de</small><span class="gr">Ana</span></h1>
+      <figure class="fig"><img src="img/n/p/cuadros.webp" alt="Modelo con falda de cuadros" width="502" height="1200"></figure>
+    </div></div></div>
   </div>
-</div></header>
-
-<style>
-#looks{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:calc(100vh - 58px);background:linear-gradient(var(--bg) 62%,var(--floor))}
-.stage{position:relative;overflow:hidden;touch-action:pan-y;user-select:none}
-.ttl{position:absolute;left:32px;top:30px;z-index:5;pointer-events:none}
-.ttl h1{font-size:clamp(28px,3.2vw,40px);letter-spacing:-.025em;font-weight:400}
-.ttl p{margin:8px 0 0;color:var(--soft);font-size:12px}
-.ttl small{display:block;color:var(--soft);font-size:11px;margin-bottom:4px}
-/* carrusel */
-.track{position:absolute;inset:0;cursor:grab}
-.track.drag{cursor:grabbing}
-.mod{position:absolute;bottom:9%;left:0;transform-origin:50% 100%;border:0;background:none;padding:0;will-change:transform,filter}
-.mod img{display:block;height:var(--alto);width:auto;pointer-events:none;filter:drop-shadow(0 14px 12px var(--sh))}
-.mod::after{content:"";position:absolute;left:20%;right:20%;bottom:-6px;height:10px;border-radius:50%;background:radial-gradient(var(--sh),transparent 70%)}
-.cursor{position:absolute;z-index:6;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--btn);color:var(--btnInk);display:grid;place-items:center;font-size:11px;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s}
-.stage.hover .cursor{opacity:1;transform:scale(1)}
-.bar{position:absolute;left:32px;bottom:26px;width:180px;height:2px;background:var(--line);z-index:5}
-.bar i{position:absolute;top:0;bottom:0;left:0;width:20%;background:var(--ink)}
-.arr{position:absolute;right:28px;bottom:14px;z-index:5;display:flex;gap:4px}
-.arr button{width:44px;height:44px;border:0;background:none;font-size:18px}
-/* vista de cerca */
-.solo{position:absolute;inset:0;z-index:7;display:flex;justify-content:center;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .45s}
-.focus .solo{opacity:1;pointer-events:auto}
-.focus .track,.focus .bar,.focus .arr,.focus .cursor{opacity:0;pointer-events:none;transition:opacity .3s}
-.stage.focus .cursor{opacity:0!important}
-.fig{position:relative;height:74%;margin-bottom:5%}
-.fig img{height:100%;width:auto;display:block;filter:drop-shadow(0 24px 20px var(--sh))}
-.fig::after{content:"";position:absolute;left:22%;right:22%;bottom:-8px;height:14px;border-radius:50%;background:radial-gradient(var(--sh),transparent 70%)}
-.pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;font-size:11px;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.18);display:grid;place-items:center}
-.pin::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(255,255,255,.8);animation:lat 2s infinite}
-@keyframes lat{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.5);opacity:0}}
-.pin span{position:absolute;left:34px;top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(255,255,255,.95);color:#111;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:500;box-shadow:0 2px 10px rgba(0,0,0,.12);opacity:0;transition:opacity .2s;pointer-events:none}
-.pin:hover span,.pin:focus-visible span,.pin.ver span{opacity:1}
-.giro-tag{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:8;background:var(--btn);color:var(--btnInk);border-radius:999px;padding:8px 16px;font-size:12px;white-space:nowrap;display:none}
-.con-giro .giro-tag{display:block}
-.con-giro .fig{cursor:ew-resize;touch-action:pan-y}
-.con-giro .pin{display:none}
-.mod .b360{position:absolute;top:-4px;left:50%;transform:translateX(-50%);background:var(--btn);color:var(--btnInk);font-size:11px;border-radius:999px;padding:3px 9px}
-.x{position:absolute;right:24px;top:22px;z-index:8;width:44px;height:44px;border:0;background:none;font-size:20px;opacity:0;pointer-events:none}
-.focus .x{opacity:1;pointer-events:auto}
-/* panel */
-.panel{display:flex;flex-direction:column;padding:30px 32px 28px 8px;max-height:calc(100vh - 58px);position:sticky;top:58px}
-.panel h2{font-size:13px;font-weight:500;margin-bottom:10px}
-.lista{flex:1;overflow:auto;transition:opacity .25s}
-.pz{display:grid;grid-template-columns:72px minmax(0,1fr) 36px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.pz:last-child{border-bottom:1px solid var(--line)}
-.pz .t{width:72px;height:86px;display:grid;place-items:center}
-.pz .t img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 6px var(--sh))}
-.pz small{display:block;color:var(--soft);font-size:11px}
-.pz b{display:block;font-weight:500;font-size:13px;line-height:1.3}
-.pz em{display:block;font-style:normal;font-size:13px;margin-top:2px}
-.pz .n{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:9px;margin-right:6px;vertical-align:1px}
-.add{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:17px;line-height:1}
-.add[aria-pressed=true]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
-.tot{display:flex;justify-content:space-between;align-items:flex-end;margin:16px 0 12px;font-size:12px;color:var(--soft)}
-.tot strong{font-size:17px;font-weight:500;color:var(--ink)}
-.all{display:flex;justify-content:center;align-items:center;gap:10px;border:0;border-radius:4px;background:var(--btn);color:var(--btnInk);min-height:52px;font-weight:500;font-size:14px;text-decoration:none;width:100%}
-@media(max-width:900px){
-  #looks{grid-template-columns:minmax(0,1fr);background:none}
-  .stage{height:72vh;background:linear-gradient(var(--bg) 62%,var(--floor))}
-  .panel{position:static;max-height:none;padding:22px 20px 30px}
-  .ttl{left:20px;top:20px;right:56px}.bar{left:20px}
-  .fig{height:66%}
-}
-</style>
-<section id="looks">
-  <div class="stage" id="stage">
-    <div class="ttl"><small id="lookNum"></small><h1 id="tit">Pruébate el look.</h1><p id="sub">Cinco looks, de pies a cabeza. Toca una modelo para ver las prendas.</p></div>
-    <div class="track" id="track"></div>
-    <div class="cursor" id="cursor">Arrastra</div>
-    <div class="bar"><i id="barra"></i></div>
-    <div class="arr"><button id="izq" aria-label="Look anterior">←</button><button id="der" aria-label="Look siguiente">→</button></div>
-    <div class="solo"><div class="fig" id="fig"><img id="foto" alt="" draggable="false"></div><div class="giro-tag">360° · Arrastra para girarla</div></div>
-    <button class="x" id="cerrar" aria-label="Cerrar look">×</button>
-  </div>
-  <aside class="panel">
-    <h2>En este look</h2>
-    <div class="lista" id="lista"></div>
-    <div class="tot"><span>Completa el look<br><span id="cant"></span></span><span>Total <strong id="total"></strong></span></div>
-    <button class="all" id="todo">Agregar look completo a la bolsa <span aria-hidden="true">→</span></button>
-  </aside>
 </section>
 
-<style>
-#catalogo{padding:64px 32px 72px;border-top:1px solid var(--line)}
-#catalogo h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.025em;font-weight:400}
-#catalogo .sub{color:var(--soft);margin:6px 0 20px;font-size:13px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.chips button{border:1px solid var(--line);background:none;border-radius:999px;padding:9px 18px;min-height:44px;font-size:13px}
-.chips button[aria-pressed=true]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:28px 16px}
-.item{display:flex;flex-direction:column}
-.item .ph{position:relative;aspect-ratio:3/4;background:var(--tile);display:flex;align-items:flex-end;justify-content:center;padding:18px 12px 12px;overflow:hidden}
-.item .ph img{max-width:100%;height:var(--h,100%);object-fit:contain;filter:drop-shadow(0 10px 10px var(--sh));transition:transform .35s}
-.item:hover .ph img{transform:translateY(-5px)}
-.item .ph .add{position:absolute;right:10px;top:10px}
-.item small{color:var(--soft);font-size:11px;margin-top:10px}
-.item h3{font-size:14px;font-weight:500}
-.item p{margin:2px 0 0;font-size:12px;color:var(--soft)}
-.item b{margin-top:4px;font-weight:500}
-@media(max-width:640px){#catalogo{padding:48px 20px}}
-</style>
-<section id="catalogo">
-  <h2>Catálogo</h2>
-  <p class="sub">Piezas únicas, nuevas y de poco uso. Toca + para agregarlas a la bolsa.</p>
-  <div class="chips" id="chips"></div>
-  <div class="grid" id="grid"></div>
+<section id="combina">
+  <div class="mez" id="mez">
+    <div class="fila" id="fA" aria-label="Blusas"></div>
+    <div class="fila" id="fB" aria-label="Faldas"></div>
+    <button class="fl a i" data-f="fA" data-d="-1" aria-label="Blusa anterior">‹</button><button class="fl a d" data-f="fA" data-d="1" aria-label="Blusa siguiente">›</button>
+    <button class="fl b i" data-f="fB" data-d="-1" aria-label="Falda anterior">‹</button><button class="fl b d" data-f="fB" data-d="1" aria-label="Falda siguiente">›</button>
+  </div>
+  <div class="mt">
+    <h2>Combínalas tú</h2>
+    <p class="ay">Desliza la blusa y la falda por separado hasta que te guste.</p>
+    <ul id="mL"></ul>
+    <p id="mT" class="tal"></p>
+    <div class="ac"><button class="bt" id="mAdd"></button><button class="bt bl" id="mAzar">Sorpréndeme</button></div>
+  </div>
 </section>
 
-<style>
-footer{padding:36px 32px;border-top:1px solid var(--line);font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
-footer p{margin:0;color:var(--soft)}footer b{font-weight:600}
-</style>
-<footer id="contacto">
-  <div><b>Tienda de Ana</b><p>Ropa seleccionada, nueva y de poco uso.</p></div>
-  <div><p>Pedidos por WhatsApp</p><p id="numero"></p></div>
-</footer>
+<section id="closet">
+  <div class="cb">
+    <h2>Todo el clóset</h2>
+    <div class="ft"><span id="lT">Mi talla</span><div id="tallas" role="group" aria-labelledby="lT"></div></div>
+    <div class="ft"><span id="lC">Busco</span><div id="tipos" role="group" aria-labelledby="lC"></div></div>
+    <p id="cuenta" aria-live="polite"></p>
+  </div>
+  <div id="malla"></div>
+</section>
 
-<style>
-.veil{position:fixed;inset:0;z-index:30;background:rgba(245,243,239,.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
-.veil.open{opacity:1;pointer-events:auto}
-.bag{width:min(100%,420px);background:var(--card);border-radius:6px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.18);max-height:86vh;overflow:auto}
-.bag .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.bag h2{font-size:15px}
-.bag .cx{border:0;background:none;font-size:20px;width:44px;height:44px;margin-right:-10px}
-.bag .vacia{color:var(--soft);text-align:center;padding:26px 0}
-</style>
-<div class="veil" id="veil"><div class="bag" role="dialog" aria-label="Tu bolsa">
-  <div class="h"><h2>Tu bolsa de estilo</h2><button class="cx" id="cerrarBolsa" aria-label="Cerrar">×</button></div>
-  <div id="bolsaLista"></div>
-  <div class="tot" id="bolsaTot"></div>
-  <a class="all" id="pedir" href="#" target="_blank" rel="noopener">Pedir por WhatsApp <span aria-hidden="true">→</span></a>
-</div></div>
+<section id="fin">
+  <h2>¿Te gustó algo?<br>Escríbele a Ana</h2>
+  <p>Ella te confirma si la prenda sigue disponible y cómo te la entrega.</p>
+  <a class="bt" id="wFin" target="_blank" rel="noopener">Escribir al +507 6211-5057</a>
+  <p class="nota">Las vueltas de 360° se recrearon con inteligencia artificial a partir de una foto de frente: la espalda real puede ser distinta. Pídele a Ana una foto antes de comprar.</p>
+</section>
+</main>
 
-<script>
-{
-// ===== Aquí se editan los datos =====
-const WHATSAPP = '50762115057'; // número de Ana con código de país
+<dialog id="ficha" aria-labelledby="fN">
+  <div class="fv" id="fV"><div class="fg" id="fG"></div>
+    <button class="ic ce" id="fX" aria-label="Cerrar">×</button>
+    <button class="ic an" id="fA1" aria-label="Prenda anterior">‹</button><button class="ic si" id="fS1" aria-label="Prenda siguiente">›</button>
+    <p class="pista" id="fP"></p></div>
+  <div class="ft2">
+    <h2 id="fN" tabindex="-1" autofocus></h2><p id="fD"></p>
+    <div class="pr"><b id="fPr"></b><span id="fT"></span></div>
+    <a class="bt" id="fW" target="_blank" rel="noopener">La quiero, escribirle a Ana</a>
+    <div class="ac"><button class="bt bl" id="fB1"></button><button class="bt bl" id="fC">Compartir</button></div>
+    <div id="fV2"></div>
+  </div>
+</dialog>
 
-const ropa = {
-  satinado:{n:'Vestido satinado', d:'Nuevo · Talla M (le queda a una S de cintura)', p:10, c:'Vestidos', f:'vestido-satinado'},
-  cuadros:{n:'Falda de cuadros', d:'Nueva · Talla L', p:6, c:'Faldas', f:'falda-cuadros'},
-  camisero:{n:'Vestido negro camisero', d:'H&M · Usado una vez · Talla S', p:12, c:'Vestidos', f:'vestido-negro-camisero'},
-  paisley:{n:'Vestido estampado', d:'Usado · Talla L', p:8, c:'Vestidos', f:'vestido-paisley'},
-  blazer:{n:'Blazer de lino', d:'Talla S-M', p:6, c:'Otros', f:'blazer-lino'},
-  floreado:{n:'Vestido floreado negro', d:'Usado dos veces · Talla XS · Comprado en Madrid', p:10, c:'Vestidos', f:'vestido-floreado'},
-  terciopelo:{n:'Vestido de terciopelo', d:'Talla L-XL', p:10, c:'Vestidos', f:'vestido-terciopelo'},
-  marron:{n:'Vestido marrón', d:'Talla XS', p:null, c:'Vestidos', f:'vestido-marron'},
-  tul:{n:'Falda negra de terciopelo y tul', d:'Poco uso · Talla M (cintura elástica)', p:10, c:'Faldas', f:'falda-tul'},
-  estampado:{n:'Vestido estampado manga larga', d:'Nuevo · Talla 42', p:15, c:'Vestidos', f:'vestido-estampado'},
-  negro:{n:'Vestido negro', d:'Talla XS · Rebajado', p:7, c:'Vestidos', f:'vestido-negro-abullonado'},
-  camison:{n:'Camisón de cuadros', d:'Nuevo · Universal Thread · Talla XXL (con correa le queda a M y L)', p:7, c:'Vestidos', f:'camison-cuadros'},
-  gala:{n:'Vestido largo negro de gala', d:'Con chal o de un hombro · Pedrería en la cintura', p:null, c:'Vestidos', f:'vestido-gala-negro'},
-  jean:{n:'Falda de jean', d:'Talla S', p:10, c:'Faldas', f:'falda-jean', h:.85},
-  polka:{n:'Blusa de polka dots', d:'Nueva · Talla S', p:8, c:'Blusas', f:'blusa-polka', h:.62},
-  blusa:{n:'Blusa', d:'H&M · Talla L', p:5, c:'Blusas', f:'blusa-hm', h:.7},
-  blusita:{n:'Blusita estampada', d:'Talla S', p:5, c:'Blusas', f:'blusita-estampada', h:.42},
-  zapatos:{n:'Zapatos planos de ballet con hebilla', d:'Talla 38-39', p:15, c:'Otros', f:'zapatos-ballet', h:.45},
-};
-
-// Looks: foto de la modelo, prendas en venta, y punto sobre la prenda que lleva puesta (x, y en %)
-const looks = [
-  {n:'Cuadros de invierno', foto:'falda-cuadros', piezas:['cuadros','blusa','zapatos'], pin:{k:'cuadros', x:50, y:66}, giro:{n:81, dir:'img/giro/'}},
-  {n:'Día de oficina', foto:'blazer-lino', piezas:['blazer','polka','zapatos'], pin:{k:'blazer', x:30, y:38}},
-  {n:'Noche de terciopelo', foto:'vestido-terciopelo', piezas:['terciopelo','blazer'], pin:{k:'terciopelo', x:52, y:56}, giro:{n:79, dir:'img/giro-terciopelo/'}},
-  {n:'Tul y cacao', foto:'falda-tul', piezas:['tul','blusa','zapatos'], pin:{k:'tul', x:48, y:70}, giro:{n:79, dir:'img/giro-tul/'}},
-  {n:'Estampado de domingo', foto:'vestido-estampado', piezas:['estampado','zapatos'], pin:{k:'estampado', x:50, y:44}, giro:{n:79, dir:'img/giro-estampado/'}},
-];
-// ====================================
-
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const img = f => 'img/' + f + '.webp';
-const precio = r => r.p == null ? 'Consultar' : '$' + r.p.toFixed(2);
-const sumar = ks => ks.reduce((t, k) => t + (ropa[k].p || 0), 0);
-
-// ---- Bolsa ----
-let bolsa = [];
-try { bolsa = JSON.parse(localStorage.getItem('bolsa-ana') || '[]').filter(k => ropa[k]); } catch (e) {}
-const guardar = () => { try { localStorage.setItem('bolsa-ana', JSON.stringify(bolsa)); } catch (e) {} };
-const en = k => bolsa.includes(k);
-const add = k => `<button class="add" data-k="${k}" aria-pressed="${en(k)}" aria-label="${en(k) ? 'Quitar de' : 'Agregar a'} la bolsa">${en(k) ? '✓' : '+'}</button>`;
-const pieza = (k, num) => { const r = ropa[k]; return `<div class="pz"><div class="t"><img src="${img(r.f)}" alt=""></div><div><small>${num ? `<span class="n">${num}</span>` : ''}${esc(r.c)}</small><b>${esc(r.n)}</b><small>${esc(r.d)}</small><em>${esc(precio(r))}</em></div>${add(k)}</div>`; };
-
-function pintarBolsa() {
-  $('cuenta').textContent = bolsa.length || '';
-  $('bolsaLista').innerHTML = bolsa.length ? bolsa.map(k => pieza(k)).join('') : '<p class="vacia">Tu bolsa está vacía.</p>';
-  const s = sumar(bolsa), q = bolsa.some(k => ropa[k].p == null);
-  $('bolsaTot').innerHTML = bolsa.length ? `<span>${bolsa.length} prenda${bolsa.length > 1 ? 's' : ''}</span><span>Total <strong>$${s.toFixed(2)}${q ? ' + consultar' : ''}</strong></span>` : '';
-  const msg = 'Hola Ana, quiero pedir:\n' + bolsa.map(k => '• ' + ropa[k].n + ' (' + ropa[k].d + ') - ' + precio(ropa[k])).join('\n') + '\nTotal: $' + s.toFixed(2) + (q ? ' + consultar' : '');
-  $('pedir').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
-  $('pedir').style.display = bolsa.length ? '' : 'none';
-}
-const abrirBolsa = () => { pintarBolsa(); $('veil').classList.add('open'); };
-$('abrirBolsa').onclick = abrirBolsa;
-$('cerrarBolsa').onclick = () => $('veil').classList.remove('open');
-$('veil').addEventListener('click', e => { if (e.target === $('veil')) $('veil').classList.remove('open'); });
-
-// ---- Panel "En este look" ----
-let panelLook = 0;
-function pintarPanel(i, animar) {
-  panelLook = i;
-  const l = looks[i], L = $('lista');
-  const poner = () => {
-    L.innerHTML = l.piezas.map(k => pieza(k, k === l.pin.k ? 1 : 0)).join('');
-    $('cant').textContent = l.piezas.length + ' prendas';
-    $('total').textContent = '$' + sumar(l.piezas).toFixed(2);
-    L.style.opacity = 1;
-  };
-  if (animar) { L.style.opacity = 0; setTimeout(poner, 200); } else poner();
-}
-$('todo').onclick = () => { looks[panelLook].piezas.forEach(k => { if (!en(k)) bolsa.push(k); }); guardar(); pintarTodo(); abrirBolsa(); };
-
-// ---- Carrusel con profundidad ----
-const stage = $('stage'), track = $('track');
-const copias = 3, total = looks.length * copias;
-track.innerHTML = Array.from({length: total}, (_, j) => { const l = looks[j % looks.length];
-  return `<button class="mod" data-i="${j % looks.length}" aria-label="Ver ${esc(l.n)}" ${j >= looks.length ? 'tabindex="-1"' : ''}><img src="${img(l.foto)}" alt="">${l.giro ? '<span class="b360">360°</span>' : ''}</button>`; }).join('');
-const mods = [...track.children];
-stage.addEventListener('scroll', () => { stage.scrollLeft = 0; stage.scrollTop = 0; });
-track.addEventListener('scroll', () => { track.scrollLeft = 0; });
-let off = 0, vel = .35, paso = 260, W = 0, H = 0, centro = -1, pausa = false, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function medir() {
-  W = stage.clientWidth; H = stage.clientHeight;
-  paso = Math.max(150, Math.min(300, W / 4.4));
-  stage.style.setProperty('--alto', Math.round(H * .66) + 'px');
-  mods.forEach(m => m.style.setProperty('--alto', Math.round(H * .66) + 'px'));
-}
-function dibujar() {
-  const largo = paso * total;
-  let mejor = 1e9, idx = 0;
-  mods.forEach((m, j) => {
-    let x = ((j * paso - off) % largo + largo) % largo - largo / 3 + W / 2;
-    const d = (x - W / 2) / (W * .55);
-    const a = Math.min(Math.abs(d), 1.4);
-    const s = 1 - a * .28;
-    const blur = Math.max(0, a - .12) * 5;
-    m.style.transform = `translate(${x - m.offsetWidth / 2}px, ${-a * 34}px) scale(${s})`;
-    m.style.filter = `blur(${blur.toFixed(2)}px)`;
-    m.style.opacity = (1 - Math.max(0, a - .5) * .7).toFixed(2);
-    m.style.zIndex = 100 - Math.round(a * 50);
-    if (Math.abs(d) < mejor) { mejor = Math.abs(d); idx = +m.dataset.i; }
-  });
-  $('barra').style.left = ((((off / paso) % looks.length) + looks.length) % looks.length) / looks.length * 80 + '%';
-  if (idx !== centro && !hoverI) { centro = idx; pintarPanel(idx, true); }
-}
-let hoverI = null;
-function bucle() {
-  if (!pausa && !quieto && !stage.classList.contains('focus')) off += vel;
-  if (giro && giro.auto && ++tick % 3 === 0) verFrame(giro.i + 1);
-  dibujar();
-  requestAnimationFrame(bucle);
-}
-
-// arrastrar
-let arr = null, movido = 0;
-track.addEventListener('pointerdown', e => { arr = {x: e.clientX, o: off}; movido = 0; track.setPointerCapture(e.pointerId); track.classList.add('drag'); });
-track.addEventListener('pointermove', e => {
-  const r = stage.getBoundingClientRect();
-  $('cursor').style.left = (e.clientX - r.left) + 'px'; $('cursor').style.top = (e.clientY - r.top) + 'px';
-  if (!arr) return;
-  movido = Math.max(movido, Math.abs(e.clientX - arr.x));
-  off = arr.o - (e.clientX - arr.x);
-});
-const soltar = e => {
-  if (!arr) return;
-  track.classList.remove('drag');
-  if (movido < 6) { const m = document.elementFromPoint(e.clientX, e.clientY)?.closest('.mod'); if (m) abrir(+m.dataset.i); }
-  arr = null;
-};
-track.addEventListener('pointerup', soltar);
-track.addEventListener('pointercancel', () => { arr = null; track.classList.remove('drag'); });
-track.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const m = e.target.closest('.mod'); if (m) { e.preventDefault(); abrir(+m.dataset.i); } } });
-stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { stage.classList.add('hover'); pausa = true; } });
-stage.addEventListener('pointerleave', () => { stage.classList.remove('hover'); pausa = false; hoverI = null; });
-track.addEventListener('mouseover', e => { const m = e.target.closest('.mod'); if (m && !arr) { hoverI = +m.dataset.i; if (hoverI !== panelLook) pintarPanel(hoverI, true); } });
-
-const irA = d => {
-  if (stage.classList.contains('focus')) return abrir(actual + d);
-  const destino = (Math.round(off / paso) + d) * paso, ini = off, t0 = performance.now();
-  const ani = t => { const k = Math.min(1, (t - t0) / 450); off = ini + (destino - ini) * (1 - (1 - k) ** 3); if (k < 1) requestAnimationFrame(ani); };
-  requestAnimationFrame(ani);
-};
-$('izq').onclick = () => irA(-1);
-$('der').onclick = () => irA(1);
-
-// ---- Vista de cerca ----
-let actual = 0;
-function abrir(i) {
-  actual = (i + looks.length) % looks.length;
-  const l = looks[actual], r = ropa[l.pin.k];
-  $('foto').src = img(l.foto); $('foto').alt = l.n;
-  $('fig').querySelectorAll('.pin').forEach(p => p.remove());
-  $('fig').insertAdjacentHTML('beforeend', `<button class="pin ver" style="left:${l.pin.x}%;top:${l.pin.y}%" aria-label="${esc(r.n)}">1<span>${esc(r.n)} · ${esc(precio(r))}</span></button>`);
-  setTimeout(() => $('fig').querySelector('.pin')?.classList.remove('ver'), 2200);
-  stage.classList.add('focus');
-  iniciarGiro(l);
-  $('lookNum').textContent = 'Look ' + String(actual + 1).padStart(2, '0');
-  $('tit').textContent = l.n;
-  $('sub').textContent = l.giro ? 'Arrastra a la modelo para verla por delante, de lado y por detrás.' : 'Toca el punto para ver la prenda. Lo demás que lleva la modelo no está a la venta.';
-  hoverI = actual; pintarPanel(actual, true);
-}
-let giro = null, tick = 0;
-function iniciarGiro(l) {
-  giro = null; stage.classList.remove('con-giro');
-  if (!l.giro) return;
-  const frames = Array.from({length: l.giro.n}, (_, k) => { const im = new Image(); im.src = l.giro.dir + String(k).padStart(2, '0') + '.webp'; return im; });
-  giro = {frames, i: 0, auto: !quieto};
-  stage.classList.add('con-giro');
-  verFrame(0);
-}
-const verFrame = k => { if (!giro) return; giro.i = ((k % giro.frames.length) + giro.frames.length) % giro.frames.length; $('foto').src = giro.frames[giro.i].src; };
-let gArr = null;
-$('fig').addEventListener('pointerdown', e => { if (!giro) return; giro.auto = false; gArr = {x: e.clientX, i: giro.i}; $('fig').setPointerCapture(e.pointerId); e.preventDefault(); });
-$('fig').addEventListener('pointermove', e => { if (!giro || !gArr) return; verFrame(gArr.i - Math.round((e.clientX - gArr.x) / 5)); });
-$('fig').addEventListener('pointerup', () => { gArr = null; });
-$('fig').addEventListener('pointercancel', () => { gArr = null; });
-function cerrar() {
-  stage.classList.remove('focus');
-  giro = null; stage.classList.remove('con-giro');
-  $('lookNum').textContent = '';
-  $('tit').textContent = 'Pruébate el look.';
-  $('sub').textContent = 'Cinco looks, de pies a cabeza. Toca una modelo para ver las prendas.';
-  hoverI = null; centro = -1;
-}
-$('cerrar').onclick = cerrar;
-$('fig').addEventListener('click', e => { const p = e.target.closest('.pin'); if (p) p.classList.toggle('ver'); });
-addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if ($('veil').classList.contains('open')) $('veil').classList.remove('open'); else cerrar(); }
-  if (e.target.closest('input,textarea')) return;
-  if (e.key === 'ArrowRight') irA(1);
-  if (e.key === 'ArrowLeft') irA(-1);
-});
-
-// ---- Catálogo ----
-const claves = Object.keys(ropa);
-const cats = ['Todo', ...new Set(claves.map(k => ropa[k].c))];
-let filtro = 'Todo';
-function catalogo() {
-  $('chips').innerHTML = cats.map(c => `<button aria-pressed="${c === filtro}" data-c="${c}">${c}</button>`).join('');
-  $('grid').innerHTML = claves.filter(k => filtro === 'Todo' || ropa[k].c === filtro).map(k => { const r = ropa[k];
-    return `<div class="item"><div class="ph"><img src="${img(r.f)}" alt="${esc(r.n)}" loading="lazy" style="--h:${(r.h || 1) * 100}%">${add(k)}</div><small>${esc(r.c)}</small><h3>${esc(r.n)}</h3><p>${esc(r.d)}</p><b>${esc(precio(r))}</b></div>`; }).join('');
-}
-$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { filtro = b.dataset.c; catalogo(); } });
-
-document.addEventListener('click', e => { const b = e.target.closest('.add'); if (!b) return; const k = b.dataset.k; bolsa = en(k) ? bolsa.filter(x => x !== k) : [...bolsa, k]; guardar(); pintarTodo(); });
-function pintarTodo() { pintarPanel(panelLook, false); catalogo(); pintarBolsa(); }
-
-$('numero').textContent = '+507 6211-5057';
-// Protección básica: sin menú de clic derecho ni guardar/arrastrar fotos
-document.addEventListener('contextmenu', e => e.preventDefault());
-document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
-addEventListener('keydown', e => { const k = e.key.toLowerCase(); if ((e.ctrlKey || e.metaKey) && (k === 'u' || k === 's') || k === 'f12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === 'i' || k === 'j' || k === 'c'))) e.preventDefault(); });
-medir(); addEventListener('resize', medir);
-pintarTodo();
-requestAnimationFrame(bucle);
-addEventListener('claude:export', e => e.detail.setRows('#grid', claves.map(k => ({Prenda:ropa[k].n, Detalle:ropa[k].d, Precio:precio(ropa[k]), Categoría:ropa[k].c}))));
-}
-</script>
+<dialog id="bolsa" aria-labelledby="bT">
+  <div class="bh"><h2 id="bT">Tu bolsa</h2><button class="ic" id="bX" aria-label="Cerrar">×</button></div>
+  <div id="bL"></div>
+  <div id="bP"><div class="tt"><span id="bN"></span><b id="bS"></b></div>
+  <a class="bt" id="bW" target="_blank" rel="noopener">Enviarle el pedido a Ana</a></div>
+</dialog>
+<div id="aviso" role="status"></div>
+<script src="datos.js?v=2"></script><script src="tienda.js?v=2"></script>
 </body>
 </html>
