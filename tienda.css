@@ -32,6 +32,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 #rot{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:start}#rot h2{font-size:clamp(25px,2.6vw,36px)}#rot p{font-size:15px;line-height:1.35;margin-top:4px}#rP{font:400 clamp(38px,3.6vw,52px)/.95 Abril,Georgia,serif;text-align:right}#rot .ac{grid-column:1/-1;flex-wrap:nowrap;margin-top:12px}#rot .bt{flex:1;padding:0 14px;white-space:nowrap}
 @media(max-width:759px) and (min-height:481px){.nm{min-height:86px}}
 @media(min-width:760px){#pie{display:flex;align-items:center;gap:36px;padding-block:14px}#rot{flex:1;display:flex;align-items:center;gap:32px}.nm{flex:1}#rot .ac{margin:0}#rot .bt{padding:0 28px}}
+@media(min-width:760px) and (max-width:1020px){#puntos{display:none}}
 @media(max-height:560px){#pie{padding-block:2px 8px}#rot .ac{margin-top:6px}}@media(max-height:480px) and (min-width:560px){#puntos,#rD{display:none}#pie{padding-block:6px}#rot{flex:1;display:flex;align-items:center;gap:20px}.nm{flex:1}#rot h2{font-size:22px}#rot .ac{margin:0}#rot .bt{min-height:44px;padding:0 20px}#cab{height:50px}#escena{padding-top:50px}}
 .fig{position:absolute;left:50%;transform:translateX(-50%);touch-action:pan-y;cursor:grab}.fig:active{cursor:grabbing}.fig img,.fig canvas{height:100%;width:auto;display:block;position:relative;max-width:none}.fig canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);opacity:0}.fig.gira canvas{opacity:1}.fig.gira img{opacity:0}
 
