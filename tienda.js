@@ -1,6 +1,7 @@
 {
 const D = window.TIENDA, $ = id => document.getElementById(id), R = Object.fromEntries(D.ropa.map(r => [r.k, r]));
 const COL = {rosa:'#F7A8BE', naranja:'#FF8142', lila:'#B9A7F0', mostaza:'#F7B92B', rojo:'#EC4A32', celeste:'#78C8DA'};
+const MU = {rosa:'t_rosa', naranja:'t_coral', lila:'t_lila', mostaza:'t_ocre', rojo:'t_rojo', celeste:'t_turq'}, muro = c => `--c:${COL[c]};--m:url(img/e/${MU[c]}.webp)`;
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, WEB = 'https://tiendadeana.github.io/';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pre = r => r.p == null ? 'Consultar' : '$' + (Number.isInteger(r.p) ? r.p : r.p.toFixed(2));
@@ -14,7 +15,7 @@ const aviso = t => { const a = $('aviso'); a.textContent = t; a.classList.add('v
 class Giro {
   constructor(fig, r) {
     this.fig = fig; this.n = r.giro; this.k = r.k; this.f = []; this.i = -1; this.mano = 0; this.base = 0;
-    this.cv = fig.appendChild(document.createElement('canvas')); this.cx = this.cv.getContext('2d');
+    if (!fig) return; this.cv = fig.appendChild(document.createElement('canvas')); this.cx = this.cv.getContext('2d');
     let x0 = null, m0 = 0;
     fig.addEventListener('pointerdown', e => { x0 = e.clientX; m0 = this.mano; this.auto = false; this.cargar(); fig.setPointerCapture(e.pointerId); });
     fig.addEventListener('pointermove', e => { if (x0 == null || fig.closest('.zoom')) return; this.mano = m0 - (e.clientX - x0) / Math.max(120, fig.clientWidth) * this.n * .9; this.pinta(); });
@@ -30,7 +31,7 @@ class Giro {
   pinta(fuerza) {
     const n = this.n; let i = ((Math.round(this.base + this.mano) % n) + n) % n;
     for (let d = 0; d < n && !this.f[i]; d++) { const a = (i + d) % n, b = (i - d + n) % n; if (this.f[a]) i = a; else if (this.f[b]) i = b; }
-    const im = this.f[i]; if (!im || (i === this.i && !fuerza)) return; this.i = i;
+    const im = this.f[i]; if (!im || (i === this.i && !fuerza)) return; this.i = i; if (!this.fig) { this.im = im; return; }
     if (this.cv.width !== im.naturalWidth) { this.cv.width = im.naturalWidth; this.cv.height = im.naturalHeight; }
     this.cx.clearRect(0, 0, this.cv.width, this.cv.height); this.cx.drawImage(im, 0, 0); this.fig.classList.add('gira');
   }
@@ -53,7 +54,7 @@ const quitar = k => { bolsa = bolsa.filter(x => x !== k); guardar(); };
 const suma = ks => ks.reduce((t, k) => t + (R[k].p || 0), 0), falta = ks => ks.some(k => R[k].p == null);
 function pintaBolsa() {
   const n = bolsa.length; $('nBolsa').textContent = n; $('nBolsa').hidden = !n; $('bP').hidden = !n;
-  $('bL').innerHTML = n ? bolsa.map(k => { const r = R[k]; return `<div class="li"><div class="m" style="--c:${COL[r.col[0]]}"><img src="${foto(k, 1)}" alt=""></div><div><strong>${esc(r.n)}</strong><span>${esc(talla(r))}, ${pre(r)}</span></div><button data-q="${k}" aria-label="Quitar ${esc(r.n)}">Quitar</button></div>`; }).join('') : '<div class="va">Todavía no has guardado nada.<br><button class="bt" data-cl>Ver el clóset</button></div>';
+  $('bL').innerHTML = n ? bolsa.map(k => { const r = R[k]; return `<div class="li"><div class="m" style="${muro(r.col[0])}"><img src="${foto(k, 1)}" alt=""></div><div><strong>${esc(r.n)}</strong><span>${esc(talla(r))}, ${pre(r)}</span></div><button data-q="${k}" aria-label="Quitar ${esc(r.n)}">Quitar</button></div>`; }).join('') : '<div class="va">Todavía no has guardado nada.<br><button class="bt" data-cl>Ver el clóset</button></div>';
   $('bN').textContent = n === 1 ? '1 prenda' : n + ' prendas'; $('bS').textContent = '$' + suma(bolsa) + (falta(bolsa) ? ' +' : '');
   $('bW').href = wa(`Hola Ana, quiero estas prendas:\n\n${bolsa.map(k => linea(R[k])).join('\n\n')}\n\nTotal: $${suma(bolsa)}${falta(bolsa) ? ' más lo que está por confirmar' : ''}. ¿Siguen disponibles?`);
 }
@@ -61,52 +62,74 @@ $('bL').onclick = e => { const q = e.target.closest('[data-q]'); if (q) quitar(q
 $('bBolsa').onclick = () => $('bolsa').showModal(); $('bX').onclick = () => $('bolsa').close();
 $('bolsa').onclick = e => { if (e.target === $('bolsa')) $('bolsa').close(); };
 
-/* ---------- desfile ---------- */
-const des = $('desfile'), esce = $('escena'), S = D.desfile.filter(s => !R[s.k].vendido || s.k === D.desfile[0].k); des.style.setProperty('--n', S.length);
-S.forEach((s, i) => {
-  const r = R[s.k]; let e = esce.querySelector(`[data-i="${i}"]`);
-  if (!e) { e = document.createElement('div'); e.className = 'esc'; e.dataset.i = i; e.style.cssText = `--c:${COL[s.col]};transform:translateY(-101%)`;
-    e.innerHTML = `<div class="pap" style="transform:translateY(101%)"><div class="den"><div class="pal" aria-hidden="true"><span class="gr">${s.w}</span></div><figure class="fig"><img data-src="${foto(s.k)}" alt="${esc(r.n)}" draggable="false"></figure></div></div><div class="rollo"></div>`; esce.appendChild(e); }
-  s.e = e; s.pap = e.querySelector('.pap'); s.fig = e.querySelector('.fig'); s.img = s.fig.querySelector('img'); s.img.draggable = false;
-  const den = e.querySelector('.den'), gr = e.querySelector('.gr');
-  den.insertAdjacentHTML('beforeend', `<div class="eti"><button data-a="${s.k}"><b>${pre(r)}</b><span>${esc(talla(r))}</span><i></i></button></div><div class="pie"><div><h2>${esc(r.n)}</h2><p>${r.giro ? 'Arrástrala para girarla' : esc(r.d)}</p></div><button class="bt" data-v="${s.k}">Ver</button></div>`);
-  s.eti = e.querySelector('.eti'); s.gr = gr; if (r.giro) s.giro = new Giro(s.fig, r);
-});
-const pts = document.createElement('div'); pts.id = 'puntos'; pts.innerHTML = S.map((s, i) => `<button data-p="${i}" aria-label="Ir a ${esc(R[s.k].n)}" style="--c:${COL[s.col]}"><i></i></button>`).join(''); esce.appendChild(pts);
-let vh = 1, UN = 1, act = -1, ult = 0, ang = 0, va = 0, vivo = false;
-function medir() {
-  const p = document.createElement('div'); p.style.cssText = 'position:absolute;height:100svh;visibility:hidden'; document.body.appendChild(p); vh = p.offsetHeight || innerHeight; p.remove(); UN = vh * 1.35;
-  const W = document.documentElement.clientWidth, an = W >= 760;
-  S.forEach(s => { s.gr.style.fontSize = '100px'; s.gr.style.display = 'inline-block'; const w = s.gr.offsetWidth; s.gr.style.display = '';
-    const fs = Math.min((W * (an ? .8 : .93)) / w * 100, vh * (an ? .5 : .27)); s.gr.style.fontSize = fs + 'px';
-    const extra = s === S[0] && !an ? 34 : 0; s.e.style.setProperty('--sup', Math.round(112 + 78 + extra + fs * (an ? .5 : .60)) + 'px'); s.e.style.setProperty('--cu', Math.round(vh * (an ? .3 : .36)) + 'px'); });
+/* ---------- escenario: luz de sol, sombra de palma y modelo, en vivo ---------- */
+const des = $('desfile'), marco = $('marco'), lz = $('lienzo'), figu = $('figu'), EN = window.ESCENAS, S = D.desfile.filter(s => EN[s.k] && !R[s.k].vendido); des.style.setProperty('--n', S.length);
+const gl = lz.getContext('webgl', {alpha: false, antialias: false, powerPreference: 'low-power'}); let pr = null, U = {}, palma = null, hojas = false;
+const VS = 'attribute vec2 a;varying vec2 q;void main(){q=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
+const FS = `precision highp float;varying vec2 q;uniform sampler2D A,B,M,S;uniform vec4 C,P;uniform vec3 a0,a1,b0,b1;uniform vec2 of;uniform float as,yf,t,luz,an,es,hay,lado;
+float pal(vec2 p){float w=sin(t*.62+p.x*1.6)*.55+sin(t*1.07+p.y*2.1)*.3+sin(t*.29)*.5;vec2 u=vec2(p.x*lado,p.y+.5)*es+vec2(.5,.06)+of+vec2(w*.013*(1.2-p.y),w*.006);
+float x=texture2D(M,u,1.2).g;vec2 v=vec2(-p.x*lado,p.y+.5)*es*.86+vec2(.47,.04)-of*.6+vec2(w*.02,-w*.008);float y=texture2D(M,v,3.4).b;return (1.-.84*(1.-x))*(1.-.62*(1.-y));}
+void main(){float fx=q.x*an;vec2 e=vec2(min(fx,1.),q.y)*C.xy+C.zw;vec2 p=vec2((e.x-.5)*as,e.y-.5);if(e.y>yf)p.y=yf-.5+(e.y-yf)*2.4;
+float m=pal(p)*luz;vec3 c;
+if(fx>1.){float f=(fx-1.)/(an-1.);float r=1.-pow(abs(f-.42)*1.7,2.6)*.5;c=mix(vec3(.30,.29,.33),vec3(.97,.92,.84),.2+.7*luz)*r;}
+else{vec3 a=texture2D(A,e).rgb,b=texture2D(B,e).rgb;c=mix(b*b,a*a,m);vec2 g=vec2((e.x-P.x-P.z*.5)*as/.095,(e.y-P.y-P.w+.006)/.013);c*=1.-.62*exp(-dot(g,g));
+vec2 s=(e-P.xy)/P.zw;if(hay>.5&&s.x>0.&&s.x<1.&&s.y>0.&&s.y<1.){vec4 k=texture2D(S,s);if(k.a>.004){vec3 l=k.rgb/k.a;l*=l;float n=mix(.42,1.,pal(p+vec2(.10*lado,-.13)))*luz;c=mix(c,l*mix(b0+b1*(s.x-.5),a0+a1*(s.x-.5),n),k.a);}}c=sqrt(max(c,0.));}
+c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/200.;gl_FragColor=vec4(c,1.);}`;
+if (gl) { const sh = (ti, src) => { const s = gl.createShader(ti); gl.shaderSource(s, src); gl.compileShader(s); return s; }; pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+  if (gl.getProgramParameter(pr, gl.LINK_STATUS)) { gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); const l = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+    for (const n of ['A', 'B', 'M', 'S', 'C', 'P', 'a0', 'a1', 'b0', 'b1', 'of', 'as', 'yf', 't', 'luz', 'an', 'es', 'hay', 'lado']) U[n] = gl.getUniformLocation(pr, n); ['A', 'B', 'M', 'S'].forEach((n, i) => gl.uniform1i(U[n], i)); } else pr = null; }
+const abreIm = async u => { const i = new Image(); i.src = u; await i.decode(); return i; };
+function tex(im, mip, viejo) { const x = viejo || gl.createTexture(); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, x); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+  if (!viejo) { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); } if (mip) gl.generateMipmap(gl.TEXTURE_2D); return x; }
+S.forEach(s => { s.r = R[s.k]; s.L = 0; if (s.r.giro) s.giro = new Giro(null, s.r); });
+let vh = 1, W = 1, H = 1, UN = 1, dpr = 1, vis = 'p', act = -1, vivo = false, ult = 0, reloj = 0, dentro = true, px = 0, pxs = 0, cambio = true;
+const mide = () => { W = marco.clientWidth; H = marco.clientHeight; vh = $('escena').offsetHeight; UN = vh * 1.25; dpr = Math.min(devicePixelRatio || 1, W > 900 ? 1.5 : 2); lz.width = Math.round(W * dpr); lz.height = Math.round(H * dpr); const v = W / H < 1.3 ? 'p' : 'l'; if (v !== vis || !S[0].v) { vis = v; act = -1; } cambio = true; };
+function trae(s) { /* fondos de la escena, según pantalla alta o ancha */
+  if (!s || s.v === vis) return; s.v = vis; const v = vis; s.ok = false; carga(s);
+  if (pr) Promise.all(['B', 'A'].map(n => abreIm(`img/e/${s.k}_${v}_${n}.webp`)).concat(s.st ? [] : abreIm(foto(s.k)))).then(([b, a, m]) => { if (s.v !== v) return; if (s.tB) { gl.deleteTexture(s.tB); gl.deleteTexture(s.tA); } s.tB = tex(b); s.tA = tex(a); if (m) { s.st = m; s.dib = null; } s.ok = true; cambio = true; if (s === S[0]) marco.classList.add('vivo'); despierta(); }).catch(() => { s.v = null; });
 }
-function carga(s) { if (!s) return; if (s.img.dataset.src) { s.img.src = s.img.dataset.src; delete s.img.dataset.src; } if (s.giro) s.giro.cargar(); }
-function cuadro() {
-  const y = scrollY, t = lim(y / UN, 0, S.length), dentro = y < des.offsetHeight, bajo = y > des.offsetHeight - 70;
-  $('cab').classList.toggle('solido', bajo); document.body.classList.toggle('pas', t > .6);
-  if (dentro) {
-    let a = 0;
-    S.forEach((s, i) => { const q = i ? lim((t - i + .3) / .3, 0, 1) : 1, z = 1 - (1 - q) ** 1.6;
-      if (i && s.q !== z) { s.q = z; s.e.style.transform = `translateY(${(z - 1) * 101}%)`; s.pap.style.transform = `translateY(${(1 - z) * 101}%)`; s.e.lastElementChild.style.opacity = z > .995 ? 0 : 1; }
-      if (q > .5) a = i; });
-    const s = S[a], q = lim((t - a) / .7, 0, 1);
-    if (s.giro) { if (!s.giro.auto) { s.giro.base = q * (s.giro.n - 1); s.giro.pinta(); } } else s.img.style.transform = `scale(${1 + q * .05})`;
-    if (S[a + 1] && q > .8) { const g = S[a + 1].giro; if (g) { g.base = 0; g.pinta(); } }
-    if (a !== act) { act = a; S.forEach((x, i) => x.e.classList.toggle('on', i === a)); pts.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', i === a)); document.querySelector('meta[name=theme-color]').content = COL[s.col]; carga(s); if (act || y > 4) carga(S[a + 1]); }
-    /* la etiqueta cuelga y se mece con el movimiento */
-    if (!quieto) { va += lim((y - ult) * .05, -3, 3) - ang * .035; va *= .94; ang = lim(ang + va * .5, -24, 24); S.forEach((x, i) => { if (Math.abs(i - a) < 2) x.eti.style.setProperty('--g', ang.toFixed(2) + 'deg'); }); }
-  } else if (act !== -1) { act = -1; document.querySelector('meta[name=theme-color]').content = '#ffffff'; }
-  const mov = y !== ult; ult = y;
-  if (dentro && (mov || Math.abs(va) + Math.abs(ang) > .06)) requestAnimationFrame(cuadro); else vivo = false;
+function carga(s) { if (s && s.giro) s.giro.cargar(); }
+function pinta1(s, x, fr, seg) {
+  if (!s.ok) return; const E = EN[s.k][vis], as = E.as, ap = W / H, hx = Math.min(1, ap / as), hy = Math.min(1, as / ap), an = 1 + 30 / W;
+  const im = s.giro && s.giro.im || s.st; if (im !== s.dib) { s.tS = tex(im, false, s.tS && s.dw === im.naturalWidth && s.dh === im.naturalHeight ? s.tS : null); s.dib = im; s.dw = im.naturalWidth; s.dh = im.naturalHeight; }
+  const h = E.y - E.t, w = h * im.naturalWidth / im.naturalHeight / as, cx = E.x + fr * .05 + pxs * .004;
+  gl.viewport(Math.round(x * dpr), 0, Math.round(W * an * dpr), lz.height);
+  [s.tA, s.tB, palma, s.tS].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
+  gl.uniform4f(U.C, hx, hy, (1 - hx) / 2, (1 - hy) * .9); gl.uniform4f(U.P, cx - w / 2, E.t, w, h); gl.uniform3fv(U.a0, E.a0); gl.uniform3fv(U.a1, E.a1); gl.uniform3fv(U.b0, E.b0); gl.uniform3fv(U.b1, E.b1);
+  gl.uniform2f(U.of, fr * -.1 + pxs * .02, 0); gl.uniform1f(U.as, as); gl.uniform1f(U.yf, E.yf); gl.uniform1f(U.t, seg); gl.uniform1f(U.luz, s.L); gl.uniform1f(U.an, an); gl.uniform1f(U.es, vis === 'p' ? .74 : .45); gl.uniform1f(U.hay, 1); gl.uniform1f(U.lado, E.lado); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
-const despierta = () => { if (!vivo) { vivo = true; requestAnimationFrame(cuadro); } };
-addEventListener('scroll', despierta, {passive: true});
-let anchoAnt = 0; addEventListener('resize', () => { if (innerWidth !== anchoAnt || Math.abs(innerHeight - vh) > 160) { anchoAnt = innerWidth; medir(); despierta(); } });
-pts.onclick = e => { const b = e.target.closest('button'); if (b) scrollTo({top: b.dataset.p * UN + (+b.dataset.p ? 2 : 0), behavior: quieto ? 'auto' : 'smooth'}); };
-esce.addEventListener('click', e => { const a = e.target.closest('[data-a]'), v = e.target.closest('[data-v]'); if (a) { const k = a.dataset.a; en(k) ? $('bolsa').showModal() : poner([k], S.find(s => s.k === k).img); va -= 5; despierta(); } if (v) abrir(v.dataset.v); });
+function rotulo(i) {
+  act = i; const s = S[i], r = s.r, n = $('rot'); $('rN').textContent = r.n; $('rD').textContent = `${talla(r)}. ${s.giro ? 'Arrástrala para girarla' : r.d}`; $('rP').textContent = pre(r); $('rB').dataset.a = $('rV').dataset.v = s.k;
+  if (!quieto) n.animate([{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)'});
+  $('puntos').querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', j === i)); if (!pr) marco.style.backgroundImage = `url(img/e/${s.k}_${vis}_A.webp)`; figu.src = foto(s.k); figu.alt = r.n; marcas();
+}
+function cuadro(ah) {
+  const y = scrollY; dentro = y < des.offsetHeight; if (!dentro || document.hidden) { vivo = false; return; }
+  const mov = y !== ult || cambio; if (!mov && ah - reloj < 31 && !quieto) return requestAnimationFrame(cuadro);
+  const dt = Math.min(.05, (ah - reloj) / 1000 || .016); reloj = ah; ult = y; cambio = false; pxs += (px - pxs) * Math.min(1, dt * 4);
+  const t = lim(y / UN, 0, S.length - .4), i = Math.min(S.length - 1, t | 0), f = t - i, z = lim((f - .52) / .48, 0, 1), q = i < S.length - 1 ? z * z * (3 - 2 * z) : 0, a = q > .5 ? i + 1 : i;
+  trae(S[i]); if (S[0].ok) { trae(S[i + 1]); if (y > 4) trae(S[i + 2]); }
+  if (a !== act) rotulo(a);
+  let suben = false; S.forEach((s, j) => { const m = s.ok && (j === i ? q < .6 : j === i + 1 && q > .3) ? 1 : 0; if (quieto) s.L = 1; else if (Math.abs(m - s.L) > .002) { s.L += (m - s.L) * Math.min(1, dt * (m ? 1.9 : 3)); suben = true; }
+    if (s.giro && !s.giro.auto && (j === i || j === i + 1)) { s.giro.base = (j === i ? lim(f / .95, 0, 1) : 0) * (s.giro.n - 1); s.giro.pinta(); } });
+  if (pr && palma) { const d = -q * (W + 30), g = quieto ? 3 : ah / 1000; pinta1(S[i], d, q, g); if (q > 0) pinta1(S[i + 1], d + W + 30, q - 1, g); }
+  { const E = EN[S[a].k][vis], ap = W / H, hx = Math.min(1, ap / E.as), hy = Math.min(1, E.as / ap), top = (E.t - (1 - hy) * .9) / hy, al = (E.y - E.t) / hy; figu.style.top = top * 100 + '%'; figu.style.height = al * 100 + '%'; }
+  if (quieto && !suben) { vivo = false; return; } requestAnimationFrame(cuadro);
+}
+const despierta = () => { cambio = true; if (!vivo) { vivo = true; requestAnimationFrame(cuadro); } };
+addEventListener('scroll', despierta, {passive: true}); document.addEventListener('visibilitychange', despierta);
+new ResizeObserver(() => { mide(); despierta(); }).observe(marco);
+$('puntos').innerHTML = S.map((s, i) => `<button data-p="${i}" aria-label="Ir a ${esc(R[s.k].n)}"><i style="background-image:url(img/e/${s.muro}.webp)"></i></button>`).join('');
+const va = i => scrollTo({top: lim(i, 0, S.length - 1) * UN + (i ? 2 : 0), behavior: quieto ? 'auto' : 'smooth'});
+$('puntos').onclick = e => { const b = e.target.closest('button'); if (b) va(+b.dataset.p); };
+$('rot').addEventListener('click', e => { const a = e.target.closest('[data-a]'), v = e.target.closest('[data-v]'); if (a) { const k = a.dataset.a; en(k) ? $('bolsa').showModal() : poner([k], figu); } if (v) abrir(v.dataset.v); });
+{ let x0 = null, m0 = 0, mv = 0, g = null;
+  marco.addEventListener('pointerdown', e => { x0 = e.clientX; mv = 0; g = S[Math.max(0, act)].giro; if (g) { m0 = g.mano; g.auto = false; g.cargar(); } marco.setPointerCapture(e.pointerId); });
+  marco.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') px = (e.clientX / W - .5) * 2; if (x0 == null) return; mv = Math.max(mv, Math.abs(e.clientX - x0)); if (g) { g.mano = m0 - (e.clientX - x0) / Math.max(160, Math.min(W * .5, 420)) * g.n * .8; g.pinta(); } despierta(); });
+  marco.addEventListener('pointerup', e => { if (x0 != null && mv < 6 && act >= 0) { const q = figu.getBoundingClientRect(); if (e.clientX > q.left && e.clientX < q.right && e.clientY > q.top) abrir(S[act].k); } x0 = null; }); marco.addEventListener('pointercancel', () => { x0 = null; }); }
+if (pr) { lz.addEventListener('webglcontextlost', e => { e.preventDefault(); marco.classList.remove('vivo'); pr = null; }); abreIm('img/e/palma.webp').then(i => { palma = tex(i, true); despierta(); }); }
 function marcas() {
-  esce.querySelectorAll('.eti button').forEach(b => { b.lastElementChild.textContent = en(b.dataset.a) ? 'En tu bolsa' : 'A la bolsa'; });
+  if (act >= 0) $('rB').textContent = en(S[act].k) ? 'En tu bolsa' : 'A la bolsa';
   document.querySelectorAll('.pz').forEach(b => { const m = b.querySelector('em'); if (m && !R[b.dataset.k].vendido) m.hidden = !en(b.dataset.k); });
   if (abierta) $('fB1').textContent = en(abierta) ? 'Quitar' : 'A la bolsa'; if (par) pintaPar();
 }
@@ -119,7 +142,6 @@ function pintaPar() {
   $('mL').innerHTML = [a, b].map(r => `<li><button data-v="${r.k}">${esc(r.n)}</button><b>${pre(r)}</b></li>`).join('');
   const com = a.t.filter(t => b.t.includes(t)); $('mT').textContent = com.length ? `Las dos son talla ${com.join(' o ')}.` : `Fíjate en la talla: la blusa es ${a.tt} y la falda es ${b.tt}.`;
   $('mAdd').textContent = ks.every(en) ? 'Ya están en tu bolsa' : `Llevar las dos por $${suma(ks)}`;
-  $('combina').style.setProperty('--c', COL[tonos[(par[0] * 3 + par[1] * 2 + (par[0] && par[1] ? 1 : 0)) % 6]]);
 }
 function fila(id, L, j) {
   const f = $(id); f.innerHTML = L.map(x => `<div style="--a:${x.a};--y:${x.y || 0}"><img src="img/n/m/${x.k}.webp" alt="${esc(R[x.k].n)}" loading="lazy" draggable="false"></div>`).join('');
@@ -143,7 +165,7 @@ function malla() {
   const L = veo(), nc = innerWidth >= 1500 ? 6 : innerWidth >= 760 ? 4 : 2, usa = [];
   $('cuenta').textContent = L.length ? (L.length === 1 ? '1 prenda' : L.length + ' prendas') + (ft === 'Todas' ? '' : /^\d/.test(ft) ? ` en número ${ft}` : ` que te sirven en ${ft}`) : 'Ahora no hay nada con esa talla en este grupo. Prueba con otra o pregúntale a Ana.';
   $('malla').innerHTML = L.map((r, i) => { const v = [i % nc ? usa[i - 1] : 0, usa[i - nc]], c = [...r.col, ...tonos].find(x => !v.includes(x)); usa.push(c);
-    return `<button class="pz${['blusita', 'zapatos', 'polka', 'blusa'].includes(r.k) ? ' ch' : ''}${r.vendido ? ' ve' : ''}" data-k="${r.k}" style="--c:${COL[c]}"><span class="im"><img src="${foto(r.k, 1)}" srcset="${foto(r.k, 1)} 1x, ${foto(r.k)} 2.2x" alt="" loading="lazy" draggable="false"></span><strong>${esc(r.n)}</strong><span class="l"><b${r.p == null ? ' class="q"' : ''}>${pre(r)}</b><span>${esc(r.tt || '')}</span></span><em ${r.vendido || en(r.k) ? '' : 'hidden'}>${r.vendido ? 'Vendido' : 'En tu bolsa'}</em></button>`; }).join('');
+    return `<button class="pz${['blusita', 'zapatos', 'polka', 'blusa'].includes(r.k) ? ' ch' : ''}${r.vendido ? ' ve' : ''}" data-k="${r.k}" style="${muro(c)}"><span class="im"><img src="${foto(r.k, 1)}" srcset="${foto(r.k, 1)} 1x, ${foto(r.k)} 2.2x" alt="" loading="lazy" draggable="false"></span><strong>${esc(r.n)}</strong><span class="l"><b${r.p == null ? ' class="q"' : ''}>${pre(r)}</b><span>${esc(r.tt || '')}</span></span><em ${r.vendido || en(r.k) ? '' : 'hidden'}>${r.vendido ? 'Vendido' : 'En tu bolsa'}</em></button>`; }).join('');
 }
 const trans = f => document.startViewTransition && !quieto ? document.startViewTransition(f) : (f(), null);
 $('closet').addEventListener('click', e => {
@@ -155,15 +177,14 @@ $('closet').addEventListener('click', e => {
 /* ---------- ficha ---------- */
 const fi = $('ficha'); let fg = null;
 function llena(k) {
-  abierta = k; const r = R[k], c = document.querySelector(`.pz[data-k="${k}"]`)?.style.getPropertyValue('--c') || COL[r.col[0]];
-  $('fV').style.setProperty('--c', c); const g = $('fG'); g.className = 'fg'; fg = null;
+  abierta = k; const r = R[k]; $('fV').style.cssText = document.querySelector(`.pz[data-k="${k}"]`)?.style.cssText || muro(r.col[0]); const g = $('fG'); g.className = 'fg'; fg = null;
   if (r.giro) { g.innerHTML = `<figure class="fig"><img src="${foto(k)}" alt="${esc(r.n)}" draggable="false"></figure>`; fg = new Giro(g.firstChild, r); const yo = fg; fg.cargar().then(() => { if (fg === yo && !quieto) yo.vuelta(2600); }); }
   else g.innerHTML = `<img src="${foto(k)}" alt="${esc(r.n)}" draggable="false">`;
   $('fP').innerHTML = `<span>${r.giro ? 'Arrastra para girarla' : 'Toca para acercar'}</span>`;
   $('fN').textContent = r.n; $('fD').textContent = r.d; $('fPr').textContent = pre(r); $('fPr').className = r.p == null ? 'q' : ''; $('fT').textContent = talla(r);
   $('fW').href = wa(`Hola Ana, me interesa esta prenda:\n\n${linea(r)}\n\n¿Sigue disponible?`); marcas();
   const otr = D.ropa.filter(x => x.k !== k && !x.vendido && x.t.some(t => r.t.includes(t))).sort((a, b) => (a.c === r.c) - (b.c === r.c)).slice(0, 3);
-  $('fV2').innerHTML = otr.length ? `<h3>También en tu talla</h3><div>${otr.map((x, i) => `<button data-v="${x.k}" style="--c:${COL[tonos[(D.ropa.indexOf(x) + i) % 6]]}"><img src="${foto(x.k, 1)}" alt="" loading="lazy"><span>${esc(x.n)}, ${pre(x)}</span></button>`).join('')}</div>` : '';
+  $('fV2').innerHTML = otr.length ? `<h3>También en tu talla</h3><div>${otr.map((x, i) => `<button data-v="${x.k}" style="${muro(tonos[(D.ropa.indexOf(x) + i) % 6])}"><span class="m"><img src="${foto(x.k, 1)}" alt="" loading="lazy"></span><span>${esc(x.n)}, ${pre(x)}</span></button>`).join('')}</div>` : '';
   fi.scrollTop = 0; fi.querySelector('.ft2').scrollTop = 0;
 }
 function abrir(k, img, sinHist) {
@@ -194,10 +215,8 @@ $('wFin').href = wa('Hola Ana, vi tu tienda y quiero preguntarte por una prenda.
 document.addEventListener('contextmenu', e => { if (e.target.closest('img,canvas,.fig')) e.preventDefault(); });
 document.addEventListener('dragstart', e => e.preventDefault());
 addEventListener('keydown', e => { const k = e.key.toLowerCase(), c = e.ctrlKey || e.metaKey; if ((c && (k === 'u' || k === 's')) || k === 'f12' || (c && e.shiftKey && 'ijc'.includes(k))) e.preventDefault(); });
-malla(); medir(); pintaBolsa(); marcas(); anchoAnt = innerWidth; despierta();
-document.fonts?.ready.then(() => { medir(); despierta(); });
-if (!quieto && scrollY < 5) des.classList.add('intro');
-const g0 = S[0].giro; if (g0) g0.cargar().then(() => { carga(S[1]); if (!quieto && scrollY < 40 && !g0.mano) g0.vuelta(2800); });
+malla(); mide(); pintaBolsa(); marcas(); despierta();
+if (S[0].giro) S[0].giro.cargar().then(() => { if (!quieto && scrollY < 40 && !S[0].giro.mano) S[0].giro.vuelta(3200); });
 let nc0 = innerWidth >= 760; addEventListener('resize', () => { if (nc0 !== (innerWidth >= 760)) { nc0 = !nc0; malla(); } });
 if (R[location.hash.slice(1)]) { const k = location.hash.slice(1); history.replaceState(null, '', location.pathname); $('closet').scrollIntoView({behavior: 'instant'}); abrir(k); }
 }

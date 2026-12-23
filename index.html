@@ -13,26 +13,28 @@
 <meta property="og:image" content="https://tiendadeana.github.io/og/tienda.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F7A8BE">
+<meta name="theme-color" content="#FBF6EF">
 <link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="icono.png">
 <link rel="preload" href="f/abril.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/n/p/cuadros.webp">
-<link rel="stylesheet" href="tienda.css?v=2">
+
+<link rel="stylesheet" href="tienda.css?v=4">
 </head>
 <body>
 <header id="cab">
-  <a class="logo" href="#desfile">Tienda de Ana</a>
+  <h1 class="logo"><a href="#desfile">Tienda de Ana</a></h1>
   <nav><a href="#combina">Combina</a><a href="#closet">Todo el clóset</a></nav>
   <button id="bBolsa" aria-label="Abrir la bolsa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3" fill="none"/></svg><b id="nBolsa" hidden>0</b></button>
 </header>
 
 <main>
-<section id="desfile" aria-label="Desfile">
+<section id="desfile" aria-label="Prendas en portada">
   <div id="escena">
-    <div class="esc" style="--c:var(--rosa)" data-i="0"><div class="pap"><div class="den">
-      <h1><small>Tienda de</small><span class="gr">Ana</span></h1>
-      <figure class="fig"><img src="img/n/p/cuadros.webp" alt="Modelo con falda de cuadros" width="502" height="1200"></figure>
-    </div></div></div>
+    <div id="marco"><img id="figu" src="img/n/p/cuadros.webp" alt="Falda de cuadros" draggable="false"><canvas id="lienzo" aria-hidden="true"></canvas></div>
+    <div id="pie">
+      <div id="puntos"></div>
+      <div id="rot"><div class="nm"><h2 id="rN">Falda de cuadros</h2><p id="rD">Talla L</p></div><b id="rP">$6</b>
+        <div class="ac"><button class="bt" id="rB">A la bolsa</button><button class="bt bl" id="rV">Ver de cerca</button></div></div>
+    </div>
   </div>
 </section>
 
@@ -67,6 +69,7 @@
   <p>Ella te confirma si la prenda sigue disponible y cómo te la entrega.</p>
   <a class="bt" id="wFin" target="_blank" rel="noopener">Escribir al +507 6211-5057</a>
   <p class="nota">Las vueltas de 360° se recrearon con inteligencia artificial a partir de una foto de frente: la espalda real puede ser distinta. Pídele a Ana una foto antes de comprar.</p>
+  <a class="priv" href="caja/" rel="nofollow">Entrada de Ana</a>
 </section>
 </main>
 
@@ -91,6 +94,6 @@
   <a class="bt" id="bW" target="_blank" rel="noopener">Enviarle el pedido a Ana</a></div>
 </dialog>
 <div id="aviso" role="status"></div>
-<script src="datos.js?v=2"></script><script src="tienda.js?v=2"></script>
+<script src="datos.js?v=4"></script><script src="escenas.js?v=4"></script><script src="tienda.js?v=4"></script>
 </body>
 </html>

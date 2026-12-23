@@ -25,13 +25,13 @@ window.TIENDA = {
     {k:'zapatos',   n:'Zapatos planos de ballet', d:'Con hebilla ancha.', p:15, t:['38-39'], tt:'38-39', c:'Más', col:['rosa','naranja','lila']},
     {k:'marron',    n:'Vestido marrón', d:'Tirantes anchos.', p:null, t:['XS'], tt:'XS', c:'Vestidos', col:['celeste','lila','mostaza']},
   ],
-  // El desfile de arriba: una prenda por escena, con su palabra grande y su color
+  // La portada: una prenda por escenario, de la mañana a la noche (los fondos están en img/e)
   desfile: [
-    {k:'cuadros', w:'Ana', col:'rosa'},
-    {k:'satinado', w:'Brillo', col:'naranja'},
-    {k:'tul', w:'Tul', col:'lila'},
-    {k:'estampado', w:'Vuelo', col:'mostaza'},
-    {k:'terciopelo', w:'Noche', col:'rojo'},
+    {k:'cuadros', muro:'t_coral'},
+    {k:'satinado', muro:'t_ocre'},
+    {k:'estampado', muro:'t_turq'},
+    {k:'tul', muro:'t_lila'},
+    {k:'terciopelo', muro:'t_rojo'},
   ],
   // Combinador: ancho de cada pieza y dónde se juntan (en unidades de cintura)
   arriba: [{k:'polka', a:238, y:10}, {k:'blusita', a:246, y:27}, {k:'blusa', a:204, y:55}],

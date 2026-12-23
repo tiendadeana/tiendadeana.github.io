@@ -1,7 +1,7 @@
 # Rehace las vistas previas de WhatsApp (og/ y p/) a partir de datos.js
 # pip install pillow fonttools brotli
 import json,os,re,subprocess,tempfile
-from PIL import Image,ImageDraw,ImageFont
+from PIL import Image,ImageDraw,ImageFont,ImageFilter
 from fontTools.ttLib import TTFont
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TM=tempfile.mkdtemp(); W='https://tiendadeana.github.io/'
 for n in ('abril','figtree'):
@@ -18,20 +18,17 @@ def wrap(d,t,f,w):
         else: o.append(p)
     return o
 def put(c,k,h,x,y):
-    i=Image.open(f'{R}/img/n/p/{k}.webp').convert('RGBA'); i=i.resize((round(i.width*h/i.height),h),Image.LANCZOS); c.paste(i,(int(x-i.width/2),y),i)
+    i=Image.open(f'{R}/img/n/p/{k}.webp').convert('RGBA'); i=i.resize((round(i.width*h/i.height),h),Image.LANCZOS); X=int(x-i.width/2); m=Image.new('L',c.size); m.paste(i.split()[3].point(lambda v:v*.45),(X+12,y+16)); c.paste('#280A16',(0,0),m.filter(ImageFilter.GaussianBlur(9))); c.paste(i,(X,y),i)
 os.makedirs(R+'/og',exist_ok=True)
-c=Image.new('RGB',(1200,630),C['rosa']); d=ImageDraw.Draw(c)
-cs=['mostaza','naranja','lila','rojo']; 
-for i,q in enumerate(cs): d.rectangle((560+i*160,0,720+i*160,630),fill=C[q])
-for i,k in enumerate(['cuadros','satinado','tul','terciopelo']): put(c,k,565,640+i*160,44)
-d.text((52,190),'Tienda de',font=A(58),fill=T); d.text((46,236),'Ana',font=A(236),fill=T); c.save(R+'/og/tienda.jpg',quality=86)
-i=Image.new('RGB',(192,192),C['rosa']); d=ImageDraw.Draw(i); d.text((96,92),'A',font=A(170),fill=T,anchor='mm'); i.save(R+'/icono.png')
+# og/tienda.jpg es una foto de la portada (no se rehace aquí)
+MU=dict(rosa='t_rosa',naranja='t_coral',lila='t_lila',mostaza='t_ocre',rojo='t_rojo',celeste='t_turq')
+i=Image.open(f'{R}/img/e/t_coral.webp').convert('RGB').crop((0,0,480,480)).resize((192,192),Image.LANCZOS); d=ImageDraw.Draw(i); d.text((99,97),'A',font=A(176),fill='#7A2F22',anchor='mm'); d.text((96,92),'A',font=A(176),fill='#FBF3E6',anchor='mm'); i.save(R+'/icono.png')
 os.system(f'rm -rf {R}/p'); esc=lambda s:s.replace('&','&amp;').replace('"','&quot;').replace('<','&lt;')
 for r in D['ropa']:
-    c=Image.new('RGB',(1200,630),C[r['col'][0]]); d=ImageDraw.Draw(c); 
-    im=Image.open(f"{R}/img/n/p/{r['k']}.webp"); h=min(570,round(480*im.height/im.width)); put(c,r['k'],h,890,(630-h)//2)
-    y=0; L=wrap(d,r['n'],A(78),560); y=300-len(L)*42
-    for l in L: d.text((60,y),l,font=A(78),fill=T); y+=84
+    c=Image.new('RGB',(1200,630),'#FBF6EF'); d=ImageDraw.Draw(c); w=Image.open(f"{R}/img/e/{MU[r['col'][0]]}.webp").convert('RGB').resize((560,700),Image.LANCZOS).crop((0,40,560,670)); c.paste(w,(640,0))
+    im=Image.open(f"{R}/img/n/p/{r['k']}.webp"); h=min(570,round(470*im.height/im.width)); put(c,r['k'],h,920,(630-h)//2)
+    y=0; L=wrap(d,r['n'],A(74),540); y=300-len(L)*42
+    for l in L: d.text((60,y),l,font=A(74),fill=T); y+=80
     d.text((62,y+22),('Talla '+r['tt']) if r['tt'] else 'Tienda de Ana',font=F(36),fill=T); d.text((62,60),'Tienda de Ana',font=A(34),fill=T)
     c.save(f"{R}/og/{r['k']}.jpg",quality=85)
     pr='Consulta el precio' if r['p'] is None else f"${r['p']}"; ta=f"Talla {r['tt']}. " if r['tt'] else ''

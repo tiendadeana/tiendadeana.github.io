@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Caja de Ana</title>
+<meta name="theme-color" content="#FBF6EF">
+<link rel="manifest" href="app.json"><link rel="icon" href="../icono.png"><link rel="apple-touch-icon" href="../icono.png">
+<link rel="stylesheet" href="caja.css?v=4">
+</head>
+<body>
+<main id="puerta" hidden>
+  <form id="pF" autocomplete="off">
+    <h1>Caja de Ana</h1>
+    <p id="pT"></p>
+    <label for="pC" id="pL">Tu clave</label>
+    <input id="pC" type="password" inputmode="numeric" maxlength="12" required>
+    <div id="pR" hidden><label for="pC2">Escríbela otra vez</label><input id="pC2" type="password" inputmode="numeric" maxlength="12"></div>
+    <p class="mal" id="pE" role="alert"></p>
+    <button class="bt" id="pB"></button>
+    <button type="button" class="tx" id="pI">Abrir una copia guardada</button>
+  </form>
+</main>
+
+<div id="caja" hidden>
+  <header><strong>Caja de Ana</strong><a href="../">Ver la tienda</a><button id="mB" class="tx" aria-haspopup="dialog">Copias y clave</button><button id="xB" class="tx">Cerrar</button></header>
+  <div class="dos">
+    <section id="res" aria-label="Resumen"></section>
+    <section id="pre" aria-labelledby="lH">
+      <div class="lh"><h2 id="lH">Prendas</h2><button class="bt ch" id="nB">Agregar</button></div>
+      <div id="fil" role="group" aria-label="Mostrar"></div>
+      <ul id="lis"></ul>
+    </section>
+  </div>
+</div>
+
+<dialog id="dP" aria-label="Prenda"><form id="fP" autocomplete="off"></form></dialog>
+<dialog id="dC" aria-label="Poner costos"><form id="fC" autocomplete="off"></form></dialog>
+<dialog id="dM" aria-labelledby="mH"><div class="dl"><div class="lh"><h2 id="mH">Copias y clave</h2><button class="ic" data-x aria-label="Cerrar">×</button></div>
+  <p>Las cuentas se guardan solo en este celular o computadora. Guarda una copia de vez en cuando, y úsala para pasarlas a otro equipo.</p>
+  <button class="bt" id="m1">Guardar una copia</button><button class="bt bl" id="m2">Abrir una copia</button><button class="bt bl" id="m3">Descargar para Excel</button><button class="bt bl" id="m4">Cambiar la clave</button></div></dialog>
+<input type="file" id="fi" hidden accept=".txt,text/plain"><input type="file" id="ff" hidden accept="image/*">
+<div id="aviso" role="status"></div>
+<script src="../datos.js?v=4"></script><script src="caja.js?v=4"></script>
+</body>
+</html>
