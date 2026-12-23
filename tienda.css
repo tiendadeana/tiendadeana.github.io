@@ -24,7 +24,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-tou
 /* portada: escenario con luz en vivo */
 #desfile{height:calc((var(--n,5) - 1)*125svh + 160svh);position:relative}
 #escena{position:sticky;top:0;height:100svh;padding-top:58px;display:flex;flex-direction:column;background:var(--fondo);overflow:hidden}
-#marco{flex:1;min-height:0;position:relative;overflow:hidden;background:#E9836B url(img/e/cuadros_p_A.webp) 50% 90%/cover;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}#marco:active{cursor:grabbing}
+#marco{flex:1;min-height:0;position:relative;overflow:hidden;background:#E9836B url(img/e/cuadros_p_A.webp) 50% 75%/cover;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}#marco:active{cursor:grabbing}
 #lienzo{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}.vivo #lienzo{opacity:1}
 #figu{position:absolute;left:50%;transform:translateX(-50%);top:26%;height:68%;width:auto;pointer-events:none}.vivo #figu{opacity:0}
 #pie{padding:4px max(18px,3vw) calc(16px + var(--pb))}

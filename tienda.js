@@ -95,7 +95,7 @@ function pinta1(s, x, fr, seg) {
   const h = E.y - E.t, w = h * im.naturalWidth / im.naturalHeight / as, cx = E.x + fr * .05 + pxs * .004;
   gl.viewport(Math.round(x * dpr), 0, Math.round(W * an * dpr), lz.height);
   [s.tA, s.tB, palma, s.tS].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
-  gl.uniform4f(U.C, hx, hy, (1 - hx) / 2, (1 - hy) * .9); gl.uniform4f(U.P, cx - w / 2, E.t, w, h); gl.uniform3fv(U.a0, E.a0); gl.uniform3fv(U.a1, E.a1); gl.uniform3fv(U.b0, E.b0); gl.uniform3fv(U.b1, E.b1);
+  gl.uniform4f(U.C, hx, hy, (1 - hx) / 2, (1 - hy) * .75); gl.uniform4f(U.P, cx - w / 2, E.t, w, h); gl.uniform3fv(U.a0, E.a0); gl.uniform3fv(U.a1, E.a1); gl.uniform3fv(U.b0, E.b0); gl.uniform3fv(U.b1, E.b1);
   gl.uniform2f(U.of, fr * -.1 + pxs * .02, 0); gl.uniform1f(U.as, as); gl.uniform1f(U.yf, E.yf); gl.uniform1f(U.t, seg); gl.uniform1f(U.luz, s.L); gl.uniform1f(U.an, an); gl.uniform1f(U.es, vis === 'p' ? .74 : .45); gl.uniform1f(U.hay, 1); gl.uniform1f(U.lado, E.lado); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 function rotulo(i) {
@@ -113,7 +113,7 @@ function cuadro(ah) {
   let suben = false; S.forEach((s, j) => { const m = s.ok && (j === i ? q < .6 : j === i + 1 && q > .3) ? 1 : 0; if (quieto) s.L = 1; else if (Math.abs(m - s.L) > .002) { s.L += (m - s.L) * Math.min(1, dt * (m ? 1.9 : 3)); suben = true; }
     if (s.giro && !s.giro.auto && (j === i || j === i + 1)) { s.giro.base = (j === i ? lim(f / .95, 0, 1) : 0) * (s.giro.n - 1); s.giro.pinta(); } });
   if (pr && palma) { const d = -q * (W + 30), g = quieto ? 3 : ah / 1000; pinta1(S[i], d, q, g); if (q > 0) pinta1(S[i + 1], d + W + 30, q - 1, g); }
-  { const E = EN[S[a].k][vis], ap = W / H, hx = Math.min(1, ap / E.as), hy = Math.min(1, E.as / ap), top = (E.t - (1 - hy) * .9) / hy, al = (E.y - E.t) / hy; figu.style.top = top * 100 + '%'; figu.style.height = al * 100 + '%'; }
+  { const E = EN[S[a].k][vis], ap = W / H, hx = Math.min(1, ap / E.as), hy = Math.min(1, E.as / ap), top = (E.t - (1 - hy) * .75) / hy, al = (E.y - E.t) / hy; figu.style.top = top * 100 + '%'; figu.style.height = al * 100 + '%'; const im = S[a].giro && S[a].giro.im; if (!pr && im && figu.src !== im.src) figu.src = im.src; }
   if (quieto && !suben) { vivo = false; return; } requestAnimationFrame(cuadro);
 }
 const despierta = () => { cambio = true; if (!vivo) { vivo = true; requestAnimationFrame(cuadro); } };
